@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Mini Sticky Note</title>
+
+<style>
+
+body{
+font-family: Arial;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:#f2f2f2;
+}
+
+textarea{
+width:300px;
+height:200px;
+padding:15px;
+font-size:16px;
+background:#fff8a6;
+border:none;
+outline:none;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<textarea id="note" placeholder="Write your note..."></textarea>
+
+<script>
+
+const note = document.getElementById("note");
+
+// load saved note
+note.value = localStorage.getItem("note") || "";
+
+// save when user types
+note.addEventListener("input", function(){
+localStorage.setItem("note", note.value);
+});
+
+</script>
+
+</body>
+</html>
